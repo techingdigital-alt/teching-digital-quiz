@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07101f">
+<title>TECHING DIGITAL | The Technology Challenge</title>
+<style>
+:root{--bg:#050b16;--panel:#0b1729;--panel2:#10233b;--cyan:#4be4f3;--blue:#72a8ff;--violet:#a78bfa;--white:#f3f8ff;--muted:#9eb2c9;--line:#ffffff19;--green:#5ce2ae;--red:#ff8c9a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:18px;color:var(--white);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:radial-gradient(ellipse at 10% 0%,#15405b70,transparent 38%),radial-gradient(ellipse at 100% 100%,#30245b66,transparent 35%),var(--bg);display:flex;align-items:center;justify-content:center}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:linear-gradient(#8bc8e51a 1px,transparent 1px),linear-gradient(90deg,#8bc8e51a 1px,transparent 1px);background-size:48px 48px}
+.shell{width:min(850px,100%);position:relative;z-index:1;margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;margin:0 2px 16px;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:950;letter-spacing:2.2px}.mark{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#9af7ff,#39c3e4,#829bff);color:#061321;font-size:25px;box-shadow:0 8px 28px #40d9ef55}.brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:4px;margin-top:4px}
+.pill{border:1px solid var(--line);background:#ffffff08;padding:9px 12px;border-radius:50px;color:#bdd0e4;font-size:9px;font-weight:850;letter-spacing:1.4px;white-space:nowrap}
+.panel{position:relative;overflow:hidden;border:1px solid #9cc9ed29;border-radius:25px;padding:clamp(22px,5vw,43px);background:linear-gradient(145deg,#10243cf5,#071426fa 78%);box-shadow:0 28px 90px #0007;animation:enter .45s ease both}
+.panel:before{content:"";position:absolute;right:-150px;top:-180px;width:310px;height:310px;border-radius:50%;background:radial-gradient(circle,#4be4f322,transparent 68%);pointer-events:none}
+.panel:after{content:"";position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,#4be4f3a8,#a78bfa77,transparent)}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hidden{display:none!important}.kicker{font-size:10px;color:var(--cyan);font-weight:950;letter-spacing:2.4px;text-transform:uppercase}
+h1{font-size:clamp(37px,7vw,60px);line-height:1.02;letter-spacing:-2.7px;margin:17px 0}.grad{background:linear-gradient(95deg,#fff,#8af1fa 55%,#a5b7ff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.lead{font-size:14px;line-height:1.75;color:var(--muted);max-width:680px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:25px 0}.stat{padding:14px 12px;border-radius:14px;border:1px solid var(--line);background:#ffffff08}.stat b{display:block;font-size:20px}.stat span{font-size:9px;color:var(--muted);letter-spacing:.8px;text-transform:uppercase}
+.callout{padding:14px 15px;border-radius:14px;border:1px solid #4be4f333;background:#4be4f30c;color:#c8d9e9;font-size:12px;line-height:1.65}
+.labelrow{display:flex;justify-content:space-between;gap:10px;margin:23px 0 8px;font-size:10px;letter-spacing:1.6px;font-weight:900;color:#cbd9e8}
+input{width:100%;padding:16px;border-radius:13px;border:1px solid #34516d;background:#061321;color:white;font-size:22px;letter-spacing:10px;font-weight:900;outline:none}
+input:focus{border-color:var(--cyan);box-shadow:0 0 0 4px #4be4f31a}input::placeholder{color:#5b7189}
+.btn{border:0;border-radius:13px;padding:15px 19px;font-size:13px;font-weight:900;cursor:pointer;transition:.2s}
+.primary{color:#061321;background:linear-gradient(100deg,#73edf4,#75baff 60%,#9aa9ff);box-shadow:0 8px 26px #4be4f32a}
+.primary:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.07)}.btn:disabled{opacity:.4;cursor:not-allowed}.full{width:100%;margin-top:16px}
+.error{min-height:18px;color:#ff9da9;font-size:12px;margin-top:8px}
+.tiny{font-size:10px;line-height:1.6;color:#8198b1;margin:11px 2px 0}
+.readytitle{font-size:clamp(32px,6vw,48px);letter-spacing:-1.8px;margin:14px 0}.rules{display:grid;gap:10px;margin:23px 0}.rule{padding:12px;border:1px solid #ffffff12;border-radius:12px;background:#ffffff06;color:#c6d6e6;font-size:12px;display:flex;gap:11px}.rule b{color:var(--cyan)}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:23px}.qbrand{font-size:10px;letter-spacing:1.8px;color:#b1c4d8;font-weight:900}.timer{padding:9px 13px;border-radius:11px;border:1px solid #4be4f355;color:var(--cyan);background:#4be4f30d;font-weight:950;font-variant-numeric:tabular-nums}.timer.warn{color:#ffb36b;border-color:#ffb36b77}
+.progressline{display:flex;justify-content:space-between;font-size:10px;color:#9db2c8;font-weight:850;letter-spacing:1px;margin-bottom:9px}.bar{height:5px;border-radius:9px;background:#ffffff13;overflow:hidden;margin-bottom:25px}.bar span{height:100%;display:block;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--violet));transition:width .3s}
+.topic{display:inline-block;padding:7px 10px;border-radius:8px;background:#4be4f310;border:1px solid #4be4f32b;color:#7cebf5;font-size:9px;font-weight:900;letter-spacing:1.3px}
+.question{font-size:clamp(23px,5vw,33px);line-height:1.25;letter-spacing:-.6px;margin:15px 0 22px}
+.options{display:grid;gap:11px}.option{width:100%;display:flex;align-items:center;gap:13px;text-align:left;padding:14px;border-radius:14px;border:1px solid #ffffff20;background:#ffffff08;color:#eff7ff;font-size:13px;font-weight:700;line-height:1.5;cursor:pointer;transition:.18s}.option:hover{border-color:#4be4f377;transform:translateY(-1px)}.option.selected{border-color:var(--cyan);background:#4be4f318;box-shadow:0 0 0 2px #4be4f311}.letter{flex:none;width:31px;height:31px;border-radius:9px;display:grid;place-items:center;background:#ffffff10;color:#a9c0d7;font-size:11px;font-weight:950}.option.selected .letter{background:linear-gradient(145deg,#8af5fa,#80aaff);color:#061321}
+.visualgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:5px 0 18px}.visual{border:1px solid #ffffff24;border-radius:15px;background:#071321;padding:9px;cursor:pointer;text-align:left;color:#fff;transition:.2s;min-width:0}.visual:hover{border-color:#4be4f3aa;transform:translateY(-2px)}.visual.selected{border:2px solid var(--cyan);padding:8px;background:#4be4f315;box-shadow:0 0 0 3px #4be4f312}.visual svg{display:block;width:100%;height:auto;border-radius:9px}.visualcap{display:flex;align-items:center;gap:9px;padding:10px 4px 2px;font-size:12px;font-weight:850}.visualcap .letter{width:25px;height:25px}
+.nudge{min-height:20px;margin:13px 1px 0;color:#f6c87c;font-size:11px;line-height:1.5}
+.qbottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:15px}.hint{font-size:10px;color:#829ab3;line-height:1.5}.next{min-width:145px}
+.resulthead{text-align:center}.medal{width:65px;height:65px;border-radius:20px;border:1px solid #4be4f344;background:#4be4f315;display:grid;place-items:center;font-size:28px;margin:0 auto 15px}.score{font-size:clamp(64px,13vw,88px);font-weight:950;letter-spacing:-5px;line-height:1.1;margin:12px 0;background:linear-gradient(100deg,#fff,#80edf7,#aab4ff);background-clip:text;-webkit-background-clip:text;color:transparent}.caption{font-size:10px;color:#9bb1c8;letter-spacing:1.8px;font-weight:900}.remark{font-size:14px;line-height:1.7;color:#c1d2e4;max-width:620px;margin:14px auto}
+.summarygrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:23px 0}.summary{padding:15px;border:1px solid var(--line);border-radius:14px;background:#ffffff07}.summary h3{font-size:10px;letter-spacing:1.5px;color:var(--cyan);margin:0 0 8px}.summary p{font-size:12px;color:#c4d4e4;line-height:1.6;margin:0}
+.reviewhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:28px 0 12px;padding-top:18px;border-top:1px solid var(--line)}.reviewhead h3{font-size:15px;margin:0}.reviewhead span{font-size:10px;color:#8fa6be}
+.reviewitem{padding:15px;border:1px solid #ffffff16;background:#ffffff06;border-radius:14px;margin:10px 0}.reviewitem .rmeta{font-size:9px;color:var(--cyan);font-weight:900;letter-spacing:1.2px}.reviewitem h4{font-size:13px;line-height:1.5;margin:8px 0 10px}.reviewitem p{font-size:11px;line-height:1.6;margin:5px 0;color:#b5c8db}.reviewitem .correct{color:#72e6b5}.reviewitem .wrong{color:#ff9ba6}.reviewitem .explain{padding-top:8px;border-top:1px solid #ffffff12;color:#a9bfd4}.reviewvisuals{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.reviewvisual{padding:6px;border:1px solid #ffffff20;border-radius:10px;background:#061321}.reviewvisual svg{display:block;width:100%;height:auto;border-radius:6px}.reviewvisual span{display:block;font-size:9px;color:#a9c0d7;padding:6px 2px 2px;line-height:1.4}.reviewvisual .tagcorrect{color:#72e6b5;font-weight:900}.reviewvisual .tagchosen{color:#ffcf84;font-weight:900}
+.report{font-size:10px;line-height:1.8;color:#8ea5bd;padding-top:15px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.cta{display:inline-block;text-decoration:none;color:#071321;font-size:12px;font-weight:950;letter-spacing:.5px;padding:14px 18px;border-radius:12px;background:linear-gradient(100deg,#fff,#9ceef5,#aabaff);margin-top:16px}
+.footer{text-align:center;margin-top:16px;color:#637d98;font-size:9px;font-weight:850;letter-spacing:1.8px}
+@media(max-width:550px){body{padding:12px}.panel{border-radius:20px}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat{padding:11px}.stat b{font-size:18px}.pill{font-size:8px;padding:8px}.qbottom{align-items:stretch;flex-direction:column}.next{width:100%}.summarygrid{grid-template-columns:1fr}.visualgrid{gap:8px}.visual{padding:6px}.visualcap{font-size:11px}.question{margin-bottom:17px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top"><div class="brand"><div class="mark">T</div><div>TECHING<small>D I G I T A L</small></div></div><div class="pill">THE ADAPTIVE TECHNOLOGY CHALLENGE</div></header>
+
+<section class="panel" id="welcome">
+ <div class="kicker">A fresh challenge every time</div>
+ <h1>Think sharper.<br><span class="grad">Explore technology.</span></h1>
+ <p class="lead">Welcome to the TECHING DIGITAL Technology Challenge. Every attempt receives a freshly selected mix of questions, including visual challenges. Test your reasoning across computing, AI, cybersecurity, the internet and digital life.</p>
+ <div class="stats"><div class="stat"><b>10</b><span>Questions per attempt</span></div><div class="stat"><b>5 min</b><span>Time limit</span></div><div class="stat"><b>Advanced</b><span>Reasoning level</span></div><div class="stat"><b>Visual</b><span>Image challenges</span></div></div>
+ <div class="callout"><b>YOUR PERSONAL CODE</b><br>Create any four-digit code. It is stored on this device to label your attempt and is not displayed on the public quiz page. Do not use a sensitive PIN or password.</div>
+ <div class="labelrow"><label for="code">CREATE A FOUR-DIGIT CODE</label><span>4 numbers</span></div>
+ <input id="code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" aria-label="Create a four digit code">
+ <div class="error" id="error" role="alert"></div>
+ <button class="btn primary full" id="verify">Continue →</button>
+ <p class="tiny">Question selection and attempt history are saved locally in this browser. Use a different code for each participant on this device.</p>
+</section>
+
+<section class="panel hidden" id="ready">
+ <div class="kicker">Ready when you are</div><h2 class="readytitle">Your next challenge<br><span class="grad">is uniquely yours.</span></h2>
+ <p class="lead">Ten challenging questions will be selected from a larger question bank. Expect scenario-based reasoning, close answer choices and visual challenges. You will not see whether an answer is correct until the final review.</p>
+ <div class="rules">
+  <div class="rule"><b>01</b><span>The 5-minute timer starts only when you press Start. Pace yourself.</span></div>
+  <div class="rule"><b>02</b><span>Select one answer, then press Continue. You cannot go back.</span></div>
+  <div class="rule"><b>03</b><span>Very quick answers may receive a gentle reminder to think carefully. It never blocks you.</span></div>
+  <div class="rule"><b>04</b><span>Your final review shows your answer, the correct answer and an explanation.</span></div>
+ </div>
+ <button class="btn primary full" id="start">Start the Quiz →</button>
+</section>
+
+<section class="panel hidden" id="quiz">
+ <div class="qtop"><div class="qbrand">TECHING DIGITAL <span style="color:#58718d">/</span> LIVE CHALLENGE</div><div class="timer" id="timer">◷ 05:00</div></div>
+ <div class="progressline"><span id="qnumber">QUESTION 01 / 10</span><span id="qpercent">10% COMPLETE</span></div><div class="bar"><span id="bar"></span></div>
+ <div class="topic" id="topic">COMPUTER SYSTEMS</div><h2 class="question" id="question"></h2>
+ <div id="visuals" class="visualgrid hidden"></div><div id="options" class="options"></div>
+ <div class="nudge" id="nudge" aria-live="polite"></div>
+ <div class="qbottom"><div class="hint">Your answer stays hidden until the final review. Press 1 / 2 or A / B to choose.</div><button class="btn primary next" id="next" disabled>Continue →</button></div>
+</section>
+
+<section class="panel hidden" id="result">
+ <div class="resulthead"><div class="medal">✦</div><div class="kicker" style="justify-content:center">Challenge completed</div><h2 style="font-size:clamp(32px,6vw,47px);letter-spacing:-1.8px;margin:12px 0">Your performance.</h2><div class="score" id="score">0%</div><div class="caption" id="caption">0 / 10 CORRECT</div><p class="remark" id="remark"></p></div>
+ <div class="summarygrid"><div class="summary"><h3>YOUR STRENGTHS</h3><p id="strengths"></p></div><div class="summary"><h3>ROOM TO GROW</h3><p id="growth"></p></div></div>
+ <div class="reviewhead"><h3>Answer Review</h3><span>Correct answers revealed here</span></div><div id="review"></div>
+ <div class="report" id="report"></div>
+ <div style="text-align:center;margin-top:20px"><p class="lead" style="margin:auto">Thank you for taking the TECHING DIGITAL Technology Challenge. Stay curious. Keep learning. Explore what technology can make possible.</p><a class="cta" href="https://www.youtube.com/@teching.digital" target="_blank" rel="noopener">SUBSCRIBE TO TECHING DIGITAL ↗</a></div>
+</section>
+<footer class="footer">TECHING DIGITAL · FUTURE TECH TODAY</footer>
+</main>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const panels=["welcome","ready","quiz","result"];
+const USED_KEY="teching_digital_used_codes_v4";
+let code="",set=[],idx=0,chosen=null,answers=[],seconds=300,tick=null,questionShownAt=0,finished=false,startAt=0;
+
+const BANK=[
+ {id:"h1",topic:"Computer Architecture",q:"A program's working set exceeds available RAM. The system starts using an SSD as virtual memory. Which outcome is most likely?",a:["It may remain functional but slow sharply because storage is much slower than RAM.","It becomes faster because an SSD always has higher bandwidth than RAM."],c:0,e:"Virtual memory can keep a system running when RAM is insufficient, but frequent paging between RAM and storage can cause major slowdowns."},
+ {id:"h2",topic:"Computer Architecture",q:"Two CPUs have the same clock speed. One has a newer architecture. What can you safely conclude?",a:["They must deliver identical performance because GHz is equal.","Clock speed alone is insufficient; instructions per cycle, cores, cache and workload matter."],c:1,e:"GHz measures clock cycles per second, not the amount of useful work completed per cycle."},
+ {id:"h3",topic:"Networking",q:"A device can open a website by IP address but not by its domain name. Which service is the strongest first suspect?",a:["DNS name resolution","The monitor's graphics driver"],c:0,e:"If direct IP access works but domain lookup fails, DNS configuration or resolution is a sensible place to investigate."},
+ {id:"h4",topic:"Networking",q:"A download test reports 200 Mbps, yet an online game feels delayed. Which explanation best fits?",a:["High bandwidth guarantees low delay, so the game server must be broken.","Latency, jitter, routing or packet loss can affect responsiveness even with high bandwidth."],c:1,e:"Bandwidth is capacity. Real-time responsiveness also depends on latency, jitter, packet loss and the route to the server."},
+ {id:"h5",topic:"Cybersecurity",q:"A password database is stolen, but the service stored salted password hashes. What does the salt mainly help prevent?",a:["It makes identical passwords produce identical hashes for easy matching.","It makes precomputed hash attacks and cross-user hash comparisons less useful."],c:1,e:"A unique salt means the same password gets a different stored hash for each account, reducing the usefulness of precomputed tables."},
+ {id:"h6",topic:"Cybersecurity",q:"A message passes an email authentication check but asks you to sign in through an unexpected link. What is the best conclusion?",a:["Authentication checks can help verify sending infrastructure, but they do not prove the message is safe or honest.","The message is definitely safe because authentication passed."],c:0,e:"Email authentication helps with domain-level sender validation, but a legitimate or compromised sender can still send harmful content."},
+ {id:"h7",topic:"Cybersecurity",q:"Why is a passkey generally more resistant to ordinary phishing than a password?",a:["It uses a site-bound cryptographic credential rather than a reusable secret typed into a lookalike page.","It makes every account public-key data available to websites."],c:0,e:"Passkeys use public-key cryptography and are bound to the legitimate relying party, making them harder to trick into use on a fake domain."},
+ {id:"h8",topic:"Privacy",q:"A website uses HTTPS and a private browser window. Which activity may still be visible to the website?",a:["The website may still see requests and information you submit during that visit.","The website cannot identify the visit because private mode hides all network traffic."],c:0,e:"Private mode mainly limits local browser storage. HTTPS encrypts traffic in transit, but the website still receives the requests you make."},
+ {id:"h9",topic:"Artificial Intelligence",q:"An AI model scores 99% on training data but 62% on a separate test set. What is the most likely issue?",a:["Overfitting or a mismatch between training and test data","The model has achieved perfect general intelligence"],c:0,e:"A large gap between training and test performance often indicates overfitting, data leakage, or a distribution mismatch."},
+ {id:"h10",topic:"Artificial Intelligence",q:"A model gives a correct answer with a fabricated citation. What does this demonstrate?",a:["A fluent answer and its supporting evidence must be checked separately.","A citation format proves that the source exists."],c:0,e:"Generated text can sound convincing while containing invented references. Verify the cited source itself."},
+ {id:"h11",topic:"Data & Storage",q:"A cloud folder is synchronised. A file is encrypted by ransomware on your laptop and the change syncs. What risk follows?",a:["The encrypted version may also sync to the cloud; version history or backups may be needed.","Cloud sync automatically recognises ransomware and always restores the original."],c:0,e:"Synchronisation mirrors changes, including harmful ones. Separate backups and version history can provide recovery options."},
+ {id:"h12",topic:"Data & Storage",q:"A 1 TB drive is advertised, but your operating system reports a smaller capacity. What is a common reason?",a:["Manufacturers and operating systems may use different units, and formatting uses some space.","The drive has automatically lost a large amount of data."],c:0,e:"Drive makers commonly use decimal terabytes while operating systems may display binary-based units; formatting also uses some capacity."},
+ {id:"h13",topic:"Web Technology",q:"A browser receives a page containing HTML, CSS and JavaScript. Which statement is most accurate?",a:["HTML structures content, CSS controls presentation, and JavaScript can add behaviour.","CSS executes server-side database queries while HTML encrypts network traffic."],c:0,e:"These technologies have different roles: structure, styling and client-side behaviour, respectively."},
+ {id:"h14",topic:"Web Technology",q:"A site changes its CSS file, but some visitors still see the old design. What is a plausible cause?",a:["A cached copy of the old stylesheet is being reused.","CSS files cannot be updated after a site is published."],c:0,e:"Browser or intermediary caches may retain older resources until revalidation, expiry or cache-busting causes a fresh download."},
+ {id:"h15",topic:"Computer Files",q:"A file's extension is changed from .txt to .jpg, but no conversion is performed. What happens?",a:["Only the filename changes; the underlying file format does not.","The operating system converts the text into image pixels automatically."],c:0,e:"An extension is a naming hint. Converting formats requires changing the file's actual encoded contents."},
+ {id:"h16",topic:"Operating Systems",q:"An app becomes unresponsive, but the operating system still responds normally. What does this suggest?",a:["The app process may be stuck while the operating system remains operational.","The entire computer's hardware has definitely failed."],c:0,e:"A single process can freeze or stop responding without the whole operating system crashing."},
+ {id:"h17",topic:"Networks",q:"A router assigns private IP addresses to devices. What is NAT commonly doing at the network edge?",a:["Translating between private internal addresses and a public-facing address or address space.","Encrypting every file stored on each connected device."],c:0,e:"Network Address Translation commonly allows multiple private-network devices to share a public IPv4 address."},
+ {id:"h18",topic:"Digital Safety",q:"A QR code points to a familiar brand name with one extra character in the domain. Why is that important?",a:["Lookalike domains can imitate trusted names; inspect the exact domain before proceeding.","One extra character is harmless whenever a logo looks genuine."],c:0,e:"Attackers can register lookalike domains. A familiar logo does not establish that the destination is genuine."},
+ {id:"h19",topic:"Software",q:"A software update fixes a known security flaw. A device remains unpatched. Which statement is best?",a:["The known vulnerability may remain exploitable; installing trusted updates reduces that exposure.","The flaw disappears automatically once the update is publicly announced."],c:0,e:"Publishing a patch does not install it. Unpatched systems can remain exposed to vulnerabilities addressed by the update."},
+ {id:"h20",topic:"Digital Reasoning",q:"A benchmark shows Device A is 30% faster than Device B in one test. What can you conclude about a different task?",a:["Nothing definite without knowing whether the second task behaves similarly.","Device A will be exactly 30% faster in every possible task."],c:0,e:"Benchmarks measure particular workloads. Performance can change substantially with different software, hardware limits and task characteristics."}
+];
+
+const VISUALS=[
+ {id:"v1",topic:"Visual AI Literacy",q:"Which illustration represents an artificial neural network — a simplified concept used in some AI systems?",visual:true,
+  a:["Neural network","Computer processor"],c:0,e:"The left illustration shows connected artificial neurons arranged in layers. A neural network is a model structure used in many machine-learning systems.",
+  svgA:`<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ng1" x2="1" y2="1"><stop stop-color="#123f63"/><stop offset="1" stop-color="#111b3b"/></linearGradient><filter id="gl1"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="320" height="190" rx="12" fill="url(#ng1)"/><g stroke="#52e2f0" stroke-opacity=".55" stroke-width="1.6"><path d="M45 45L145 30 270 48M45 45L145 95 270 48M45 45L145 155 270 48M45 95L145 30 270 95M45 95L145 95 270 95M45 95L145 155 270 95M45 145L145 30 270 145M45 145L145 95 270 145M45 145L145 155 270 145"/></g><g fill="#071322" stroke="#68eff6" stroke-width="3" filter="url(#gl1)"><circle cx="45" cy="45" r="9"/><circle cx="45" cy="95" r="9"/><circle cx="45" cy="145" r="9"/><circle cx="145" cy="30" r="10"/><circle cx="145" cy="95" r="10"/><circle cx="145" cy="155" r="10"/><circle cx="270" cy="48" r="11"/><circle cx="270" cy="95" r="11"/><circle cx="270" cy="145" r="11"/></g><text x="160" y="181" text-anchor="middle" fill="#a8eefa" font-size="9" letter-spacing="2">CONNECTED LAYERS</text></svg>`,
+  svgB:`<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="cg1" x2="1" y2="1"><stop stop-color="#193a5a"/><stop offset="1" stop-color="#161d3a"/></linearGradient></defs><rect width="320" height="190" rx="12" fill="url(#cg1)"/><rect x="82" y="27" width="156" height="136" rx="15" fill="#101b30" stroke="#83aaff" stroke-width="2"/><rect x="103" y="48" width="114" height="94" rx="8" fill="#172f4c" stroke="#4be4f3" stroke-opacity=".7"/><path d="M125 69h70M125 84h70M125 99h70M125 114h70" stroke="#78a8ff" stroke-width="4" stroke-linecap="round"/><path d="M58 62h24M58 91h24M58 120h24M238 62h24M238 91h24M238 120h24" stroke="#4be4f3" stroke-width="3" stroke-linecap="round"/><text x="160" y="181" text-anchor="middle" fill="#b6cafa" font-size="9" letter-spacing="2">PROCESSING CHIP</text></svg>`},
+ {id:"v2",topic:"Visual Cybersecurity",q:"Which of these two illustrated messages has the stronger warning sign of a phishing attempt?",visual:true,
+  a:["Message A","Message B"],c:0,e:"Message A uses an urgent threat and an unfamiliar sign-in destination to pressure the reader. In real life, inspect the sender and destination carefully; never rely on one visual clue alone.",
+  svgA:`<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="190" rx="12" fill="#18253c"/><rect x="18" y="17" width="284" height="156" rx="10" fill="#f5f7fb"/><rect x="18" y="17" width="284" height="29" rx="10" fill="#e4eaf2"/><circle cx="34" cy="31" r="4" fill="#f18b91"/><circle cx="48" cy="31" r="4" fill="#e6bd69"/><circle cx="62" cy="31" r="4" fill="#66c89d"/><text x="31" y="63" fill="#18263c" font-size="10" font-weight="bold">Account Support</text><text x="31" y="78" fill="#718096" font-size="8">From: alert@unknown-security.example</text><rect x="30" y="89" width="260" height="25" rx="5" fill="#ffe5e6"/><text x="40" y="105" fill="#a52c3d" font-size="10" font-weight="bold">URGENT: Account closes in 10 minutes!</text><text x="31" y="130" fill="#27384d" font-size="9">Confirm your details immediately:</text><rect x="31" y="139" width="125" height="22" rx="5" fill="#d94c5c"/><text x="93" y="153" fill="white" text-anchor="middle" font-size="9" font-weight="bold">VERIFY NOW</text></svg>`,
+  svgB:`<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="190" rx="12" fill="#18253c"/><rect x="18" y="17" width="284" height="156" rx="10" fill="#f5f7fb"/><rect x="18" y="17" width="284" height="29" rx="10" fill="#e4eaf2"/><circle cx="34" cy="31" r="4" fill="#f18b91"/><circle cx="48" cy="31" r="4" fill="#e6bd69"/><circle cx="62" cy="31" r="4" fill="#66c89d"/><text x="31" y="63" fill="#18263c" font-size="10" font-weight="bold">Monthly Service Update</text><text x="31" y="78" fill="#718096" font-size="8">From: updates@service.example</text><text x="31" y="101" fill="#27384d" font-size="9">Your monthly statement is ready.</text><text x="31" y="117" fill="#27384d" font-size="9">You can view it by opening the official</text><text x="31" y="131" fill="#27384d" font-size="9">service app or typing its address yourself.</text><rect x="31" y="143" width="126" height="18" rx="5" fill="#dcefe8"/><text x="94" y="155" fill="#216a50" text-anchor="middle" font-size="8" font-weight="bold">NO URGENT LINK</text></svg>`}
+];
+
+function show(id){panels.forEach(p=>$(p).classList.toggle("hidden",p!==id));window.scrollTo({top:0,behavior:"smooth"})}
+function usedCodes(){try{const x=JSON.parse(localStorage.getItem(USED_KEY)||"[]");return Array.isArray(x)?x:[]}catch(e){return[]}}
+function shuffle(arr){let a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function chooseSet(){
+ const normal=shuffle(BANK).slice(0,8);
+ const visual=shuffle(VISUALS).slice(0,2);
+ return shuffle(normal.concat(visual)).map(q=>({...q,choices:shuffle(q.a.map((text,i)=>({text,correct:i===q.c}))) }));
+}
+$("code").addEventListener("input",()=>{$("code").value=$("code").value.replace(/\D/g,"").slice(0,4);$("error").textContent=""});
+$("code").addEventListener("keydown",e=>{if(e.key==="Enter")$("verify").click()});
+$("verify").addEventListener("click",()=>{
+ const v=$("code").value;
+ if(!/^\d{4}$/.test(v)){$("error").textContent="Please enter exactly four numbers to create your participant code.";return}
+ if(usedCodes().includes(v)){$("error").textContent="This code has already been used on this browser. Please create a different four-digit code.";return}
+ code=v;show("ready");
+});
+$("start").addEventListener("click",()=>{
+ if(!code||finished)return;
+ if(usedCodes().includes(code)){show("welcome");$("error").textContent="This code has already been used. Please create a new code.";return}
+ try{localStorage.setItem(USED_KEY,JSON.stringify([...usedCodes(),code]))}catch(e){}
+ set=chooseSet();idx=0;chosen=null;answers=[];seconds=300;finished=false;startAt=Date.now();
+ show("quiz");render();
+ if(tick)clearInterval(tick);
+ tick=setInterval(()=>{seconds=Math.max(0,seconds-1);updateTimer();if(seconds===0)finish(true)},1000);
+});
+function updateTimer(){const m=Math.floor(seconds/60),s=seconds%60;$("timer").textContent=`◷ ${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;$("timer").classList.toggle("warn",seconds<=60)}
+function render(){
+ const q=set[idx];chosen=null;questionShownAt=Date.now();
+ $("qnumber").textContent=`QUESTION ${String(idx+1).padStart(2,"0")} / 10`;
+ $("qpercent").textContent=`${Math.round((idx+1)/10*100)}% COMPLETE`;
+ $("bar").style.width=`${(idx+1)*10}%`;
+ $("topic").textContent=q.topic.toUpperCase()+" · ADVANCED";$("question").textContent=q.q;
+ $("nudge").textContent="";$("next").disabled=true;$("next").textContent=idx===9?"Submit & Review ✓":"Continue →";
+ $("options").replaceChildren();$("visuals").replaceChildren();
+ if(q.visual){
+  $("visuals").classList.remove("hidden");$("options").classList.add("hidden");
+  q.choices.forEach((choice,i)=>{
+   const btn=document.createElement("button");btn.type="button";btn.className="visual";
+   const svg=document.createElement("div");svg.innerHTML=(choice.text===q.a[0]?q.svgA:q.svgB);
+   const cap=document.createElement("div");cap.className="visualcap";
+   const letter=document.createElement("span");letter.className="letter";letter.textContent=i===0?"A":"B";
+   const name=document.createElement("span");name.textContent=choice.text;cap.append(letter,name);btn.append(svg,cap);
+   btn.addEventListener("click",()=>select(i));$("visuals").append(btn);
+  });
+ }else{
+  $("visuals").classList.add("hidden");$("options").classList.remove("hidden");
+  q.choices.forEach((choice,i)=>{
+   const btn=document.createElement("button");btn.type="button";btn.className="option";
+   const letter=document.createElement("span");letter.className="letter";letter.textContent=i===0?"A":"B";
+   const text=document.createElement("span");text.textContent=choice.text;btn.append(letter,text);
+   btn.addEventListener("click",()=>select(i));$("options").append(btn);
+  });
+ }
+}
+function select(i){
+ chosen=i;
+ const elapsed=(Date.now()-questionShownAt)/1000;
+ const selector=set[idx].visual?".visual":".option";
+ document.querySelectorAll(selector).forEach((el,n)=>el.classList.toggle("selected",n===i));
+ $("next").disabled=false;
+ $("nudge").textContent=elapsed<3?"That was a quick choice. Take a moment to think it through before continuing.": "";
+}
+document.addEventListener("keydown",e=>{
+ if($("quiz").classList.contains("hidden")||finished)return;
+ if(e.target && ["INPUT","TEXTAREA","BUTTON"].includes(e.target.tagName))return;
+ if(e.key==="1"||e.key.toLowerCase()==="a")select(0);
+ if(e.key==="2"||e.key.toLowerCase()==="b")select(1);
+ if(e.key==="Enter"&&!$("next").disabled)$("next").click();
+});
+$("next").addEventListener("click",()=>{
+ if(chosen===null||finished)return;
+ answers[idx]=chosen;idx++;
+ if(idx>=set.length)finish(false);else render();
+});
+function finish(timeUp){
+ if(finished)return;finished=true;if(tick)clearInterval(tick);
+ const correct=answers.reduce((sum,a,i)=>sum+(a!==undefined&&set[i].choices[a].correct?1:0),0);
+ const percent=Math.round(correct/10*100);
+ let remark=percent>=90?"Exceptional work. Your answers show confident reasoning across a wide range of technology topics.":percent>=70?"Strong performance. You have a solid grasp of many important technology concepts.":percent>=50?"Good effort. You are building a useful foundation—keep questioning, exploring and learning.":"A worthwhile first challenge. Use the explanations below to build your understanding one concept at a time.";
+ if(timeUp)remark="Time is up. Your selected answers have been submitted automatically. "+remark;
+ $("score").textContent=percent+"%";$("caption").textContent=`${correct} / 10 CORRECT · ${percent>=90?"EXCEPTIONAL":percent>=70?"STRONG":percent>=50?"DEVELOPING":"KEEP EXPLORING"}`;$("remark").textContent=remark;
+ const topicStats={};set.forEach((q,i)=>{topicStats[q.topic]??={c:0,t:0};topicStats[q.topic].t++;if(answers[i]!==undefined&&q.choices[answers[i]].correct)topicStats[q.topic].c++});
+ const strong=Object.entries(topicStats).filter(([t,s])=>s.c===s.t).map(([t])=>t);
+ const growth=Object.entries(topicStats).filter(([t,s])=>s.c<s.t).map(([t])=>t);
+ $("strengths").textContent=strong.length?strong.join(" · "):"Keep practising across the topics to build confidence.";
+ $("growth").textContent=growth.length?growth.join(" · "):"Excellent — no missed topic areas in this attempt.";
+ $("review").replaceChildren();
+ set.forEach((q,i)=>{
+  const selected=answers[i]===undefined?null:q.choices[answers[i]];
+  const right=q.choices.find(c=>c.correct);
+  const item=document.createElement("article");item.className="reviewitem";
+  const meta=document.createElement("div");meta.className="rmeta";meta.textContent=`QUESTION ${String(i+1).padStart(2,"0")} · ${q.topic.toUpperCase()}`;
+  const title=document.createElement("h4");title.textContent=q.q;
+  const your=document.createElement("p");your.className=selected&&selected.correct?"correct":"wrong";your.textContent="Your answer: "+(selected?selected.text:"Not answered");
+  const answer=document.createElement("p");answer.className="correct";answer.textContent="Correct answer: "+right.text;
+  const explain=document.createElement("p");explain.className="explain";explain.textContent="Explanation: "+q.e;
+  item.append(meta,title,your,answer,explain);
+  if(q.visual){
+   const preview=document.createElement("div");preview.className="reviewvisuals";
+   [q.svgA,q.svgB].forEach((svg,index)=>{
+    const card=document.createElement("div");card.className="reviewvisual";
+    const art=document.createElement("div");art.innerHTML=svg;
+    const label=document.createElement("span");
+    const optionText=q.a[index];
+    const wasChosen=selected && selected.text===optionText;
+    const isCorrect=right.text===optionText;
+    label.textContent=String.fromCharCode(65+index)+" · "+optionText;
+    if(isCorrect)label.classList.add("tagcorrect");
+    if(wasChosen && !isCorrect)label.classList.add("tagchosen");
+    card.append(art,label);preview.append(card);
+   });
+   item.append(preview);
+  }
+  $("review").append(item);
+ });
+ const elapsed=Math.min(600,Math.floor((Date.now()-startAt)/1000));
+ const timeText=`${String(Math.floor(elapsed/60)).padStart(2,"0")}:${String(elapsed%60).padStart(2,"0")}`;
+ const report="TD-"+new Date().getFullYear()+"-"+Math.random().toString(36).slice(2,8).toUpperCase();
+ $("report").textContent=`PARTICIPANT CODE: ${code}  ·  TIME USED: ${timeText}  ·  REPORT ID: ${report}  ·  COMPLETED: ${new Date().toLocaleString()}`;
+ show("result");
+}
+</script>
+</body></html>
